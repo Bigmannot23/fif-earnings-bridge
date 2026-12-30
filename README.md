@@ -69,6 +69,10 @@ This standalone example runs without AI. It illustrates the approach. FIF's appl
 | Proposed | Compare two cutoffs in one command and list the exact cells that changed |
 | Proposed | Add a worked multi-product example that separates mix from price when product-level data supports it |
 
-## Attribution and permissions
+## License and attribution
 
-Suggested citation — *Financial Intelligence Factory, FIF Earnings Bridge*, with the version or commit, source IDs and UTC cutoff. The example data is original and fictional. No reuse license is granted in this edition.
+Upon public release with the approval of FIF founder Alexander Minnick, the [MIT License](LICENSE) covers this repository's original standalone code and tests, accompanying documentation, and fictional example data and reports. Other FIF software, data, reviews and assets are outside this release.
+
+The copyright notice names Alexander Minnick (2026). The MIT terms require retaining the copyright and permission notices in copies or substantial portions of the software.
+
+Suggested citation for an analysis — *Financial Intelligence Factory, FIF Earnings Bridge*, with the version or commit, source IDs and UTC cutoff. This citation is optional.
