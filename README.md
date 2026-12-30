@@ -1,5 +1,7 @@
 # FIF Earnings Bridge
 
+**[Visit the FIF website](https://financial-intelligence-factory.pages.dev/)**
+
 **Revenue grew 30%. Did operating profit fall?** On February 12, 2026, the answer was yes. On March 2, a cost correction changed the answer. Both results can be reproduced from the same three rows.
 
 This small Python command explains a change in operating profit for one product. Choose two reporting periods and an evidence cutoff. It finds the latest figures available by that second, splits the change across four drivers and cites the source rows.
