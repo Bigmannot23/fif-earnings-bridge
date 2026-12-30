@@ -1,0 +1,26 @@
+OPERATING PROFIT  /  USD  /  as of 2026-02-12T14:00:00Z
+Example Press  |  Notebook  |  unit: copy  |  Factory ledger
+
+Reported                           Base              Current
+Period end                   2024-12-31           2025-12-31
+Units                            10,000               12,000
+Revenue                      120,000.00           156,000.00
+Variable cost                 70,000.00           102,000.00
+Fixed cost                    30,000.00            36,000.00
+Operating profit              20,000.00            18,000.00
+
+Profit change by driver  /  midpoint allocation
+  Volume                              +9,500.00
+  Realized price                     +11,000.00
+  Variable cost per unit             -16,500.00
+  Fixed cost                          -6,000.00
+  Display rounding                         0.00
+  Change in profit                    -2,000.00
+
+Selected evidence  /  input CSV with header on line 1
+  2024-01-01 to 2024-12-31  |  line 2  |  FY24-A
+  Annual sheet p.1 row 4  |  available 2025-02-10T14:00:00Z
+  2025-01-01 to 2025-12-31  |  line 3  |  FY25-A
+  Annual sheet p.1 row 4  |  available 2026-02-12T14:00:00Z
+
+Note: Periods cover 366 and 365 days. Totals are not normalized.

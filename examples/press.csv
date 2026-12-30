@@ -1,0 +1,4 @@
+entity,product,unit,basis,currency,period_start,period_end,available_at,source_id,locator,units,revenue,variable_cost,fixed_cost,operating_profit
+Example Press,Notebook,copy,Factory ledger,USD,2024-01-01,2024-12-31,2025-02-10T14:00:00Z,FY24-A,Annual sheet p.1 row 4,10000,120000.00,70000.00,30000.00,20000.00
+Example Press,Notebook,copy,Factory ledger,USD,2025-01-01,2025-12-31,2026-02-12T14:00:00Z,FY25-A,Annual sheet p.1 row 4,12000,156000.00,102000.00,36000.00,18000.00
+Example Press,Notebook,copy,Factory ledger,USD,2025-01-01,2025-12-31,2026-03-02T09:30:00Z,FY25-B,Correction p.1 row 2,12000,156000.00,98400.00,36000.00,21600.00

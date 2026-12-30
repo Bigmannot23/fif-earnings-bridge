@@ -1,0 +1,54 @@
+{
+  "method": "midpoint-v1",
+  "as_of": "2026-03-02T09:30:00Z",
+  "series": {
+    "entity": "Example Press",
+    "product": "Notebook",
+    "unit": "copy",
+    "basis": "Factory ledger",
+    "currency": "USD"
+  },
+  "base": {
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "available_at": "2025-02-10T14:00:00Z",
+    "source_id": "FY24-A",
+    "locator": "Annual sheet p.1 row 4",
+    "line": 2,
+    "row_sha256": "724826819412276255408204ee84d4a590dd7423d6c148d7652da7cd338a47a2",
+    "units": 10000,
+    "revenue_cents": 12000000,
+    "variable_cost_cents": 7000000,
+    "fixed_cost_cents": 3000000,
+    "operating_profit_cents": 2000000
+  },
+  "current": {
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "available_at": "2026-03-02T09:30:00Z",
+    "source_id": "FY25-B",
+    "locator": "Correction p.1 row 2",
+    "line": 4,
+    "row_sha256": "d3fdd3c90ac1f85117be0fe9eb00bb49b38225909555f4304ba49d87040b5d6d",
+    "units": 12000,
+    "revenue_cents": 15600000,
+    "variable_cost_cents": 9840000,
+    "fixed_cost_cents": 3600000,
+    "operating_profit_cents": 2160000
+  },
+  "change_cents": 160000,
+  "effects_cents": {
+    "volume": "980000",
+    "price": "1100000",
+    "unit_variable_cost": "-1320000",
+    "fixed_cost": "-600000"
+  },
+  "display_cents": {
+    "volume": 980000,
+    "price": 1100000,
+    "unit_variable_cost": -1320000,
+    "fixed_cost": -600000
+  },
+  "rounding_cents": 0,
+  "warning": "Periods cover 366 and 365 days. Totals are not normalized."
+}
