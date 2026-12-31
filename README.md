@@ -1,80 +1,116 @@
 # FIF Earnings Bridge
 
-**[Visit the FIF website](https://financial-intelligence-factory.pages.dev/)**
+An open-source financial calculation example from Lexvion Solutions.
 
-**Revenue grew 30%. Did operating profit fall?** On February 12, 2026, the answer was yes. On March 2, a cost correction changed the answer. Both results can be reproduced from the same three rows.
+[Explore FIF](https://financial-intelligence-factory.pages.dev/) · [Calculation method](docs/method.md) · [Worked example](docs/walkthrough.md)
 
-This small Python command explains a change in operating profit for one product. Choose two reporting periods and an evidence cutoff. It finds the latest figures available by that second, splits the change across four drivers and cites the source rows.
+## Revenue grew 30%. Did operating profit fall?
 
-| Example Press · USD | First report · Feb 12 | Correction · Mar 2 |
-|:--|--:|--:|
+The answer depends on when you asked.
+
+On February 12, 2026, the available figures showed a decline in operating profit. On March 2, a correction to variable costs reversed that conclusion.
+
+This project demonstrates how to reproduce both answers using the information available at each point in time.
+
+Example Press, its financial figures, source labels and reporting dates are fictional.
+
+## What the software does
+
+The program compares two reporting periods for a single product and explains the change in operating profit through four contributions.
+
+- Sales volume
+- Realized selling price
+- Variable cost per unit
+- Fixed costs
+
+It validates the supplied figures, selects the latest eligible revision and reconciles the contributions to the reported change in operating profit.
+
+## Worked example
+
+| Example Press · USD | Original | Corrected |
+|---|---:|---:|
 | 2024 operating profit | 20,000 | 20,000 |
-| Volume | +9,500 | +9,800 |
-| Realized price | +11,000 | +11,000 |
-| Variable cost per unit | −16,500 | −13,200 |
-| Fixed cost | −6,000 | −6,000 |
-| **2025 operating profit** | **18,000** | **21,600** |
-| **Year-over-year change** | **−2,000** | **+1,600** |
+| Volume contribution | +9,500 | +9,800 |
+| Price contribution | +11,000 | +11,000 |
+| Variable cost contribution | −16,500 | −13,200 |
+| Fixed cost contribution | −6,000 | −6,000 |
+| 2025 operating profit | 18,000 | 21,600 |
+| **Change in profit** | **−2,000** | **+1,600** |
 
-Example Press and every figure, document label and date in the example are fictional. The two columns describe different views of the **same** year.
+Both columns describe the same business and fiscal year.
 
-[Read the first report](examples/initial.txt) · [Inspect the correction](examples/revised.json) · [Trace the $3,600 revision](docs/walkthrough.md)
+A $3,600 correction to variable costs changes the direction of reported profit growth.
 
-## Run it locally
+[Inspect the source data](examples/press.csv) · [Original report](examples/initial.txt) · [Corrected report](examples/revised.json)
 
-Use Python 3.11 or later. Download and extract the repository, then open a terminal in the directory containing this README. No packages, accounts, network calls or API keys are needed. Substitute `python3` or `py -3.12` for `python` if that is your interpreter command.
+## Run locally
+
+Requires Python 3.11 or later.
+
+The example runs offline using the Python standard library. No external accounts or API keys are required.
+
+### Reproduce the original report
 
 ```sh
-python --version
 python -m bridge examples/press.csv --base 2024-12-31 --current 2025-12-31 --as-of 2026-02-12T14:00:00Z
 ```
 
-Move the cutoff to the second the correction became available. Add `--json` to get the exact contributions in cents, both selected rows and their SHA-256 digests.
+Expected change in operating profit is −$2,000.
+
+### Reproduce the correction
 
 ```sh
 python -m bridge examples/press.csv --base 2024-12-31 --current 2025-12-31 --as-of 2026-03-02T09:30:00Z --json
+```
+
+Expected change in operating profit is +$1,600.
+
+### Run the tests
+
+```sh
 python -m unittest discover -s tests -v
 ```
 
-The first run should show `-2,000.00`. The second should show `"change_cents": 160000`. The tests reproduce both saved reports, check revision boundaries and exercise fractional cents, losses and invalid inputs.
+The test suite covers calculation accuracy, revision boundaries, invalid inputs, rounding and reproduction of the published reports.
 
-## How the evidence moves
+## Inspect the implementation
 
-```mermaid
-flowchart TD
-    A["CSV ledger"] --> B["Check every row"]
-    B --> C["Select one revision per period"]
-    T["UTC cutoff"] --> C
-    C --> D["Split profit change"]
-    D --> E["Reconcile exactly"]
-    E --> F["Text report"]
-    E --> G["JSON with source rows"]
-```
+- [Evidence selection](bridge/evidence.py)
+- [Financial calculations](bridge/model.py)
+- [Report generation](bridge/report.py)
+- [Automated tests](tests/)
+- [Method and limitations](docs/method.md)
 
-1. **Select.** [Evidence reader](bridge/evidence.py) checks the series, dates and reported profit. Each period uses the last complete row available at or before the cutoff. A later correction never supplies a field to an earlier report.
-2. **Explain.** [Calculation](bridge/model.py) splits the interaction between volume and per-unit rates equally. Exact fractions keep all four contributions tied to the change in reported profit.
-3. **Inspect.** [Reports](bridge/report.py) carry the period dates, availability times, row numbers and source labels. The [method and file specification](docs/method.md) explains every field and rounding rule.
+## Relationship to FIF
 
-To analyze your own figures, start with a copy of [the ledger](examples/press.csv) outside the repository. Use one comparable product, unit, accounting basis and two-decimal currency. The ledger must supply unit counts and a defensible split between variable and fixed costs. Missing inputs are grounds to stop the analysis.
+Financial Intelligence Factory (FIF) is the flagship product of Lexvion Solutions, founded by Alexander Minnick.
 
-## Why FIF built this example
+FIF is being developed to help people discover, investigate and evaluate financial opportunities.
 
-Financial Intelligence Factory (FIF), founded by Alex, aims to make financial knowledge accumulate across investigations. A frontier AI model might suggest a question about rising costs. A dated calculation can check the size of the change and preserve the evidence for the next analyst. A person still has to determine what the costs mean and whether the comparison is fair.
+This standalone project illustrates one principle behind that work. Financial calculations should remain traceable to their inputs and reproducible using the evidence available at a specified time.
 
-This standalone example runs without AI. It illustrates the approach. FIF's application is unreleased, and improved investment outcomes have not been demonstrated. The bridge is an accounting illustration for study and analysis. It provides no investment recommendation.
+The example runs without artificial intelligence. It does not contain the private FIF application.
 
-## Public roadmap
+## Limitations
 
-| Status | Scope |
-|:--|:--|
-| Implemented here | Single-product bridge, time-based revision selection, text and JSON reports, offline tests |
-| Proposed | Compare two cutoffs in one command and list the exact cells that changed |
-| Proposed | Add a worked multi-product example that separates mix from price when product-level data supports it |
+The calculation requires comparable reporting periods, consistent accounting definitions and a defensible separation of fixed and variable costs.
 
-## License and attribution
+It cannot independently authenticate source documents, establish the economic cause of a change or determine whether an investment is attractive.
 
-Upon public release with the approval of FIF founder Alexander Minnick, the [MIT License](LICENSE) covers this repository's original standalone code and tests, accompanying documentation, and fictional example data and reports. Other FIF software, data, reviews and assets are outside this release.
+No investment recommendation or investment performance claim is made.
 
-The copyright notice names Alexander Minnick (2026). The MIT terms require retaining the copyright and permission notices in copies or substantial portions of the software.
+## Future possibilities
 
-Suggested citation for an analysis — *Financial Intelligence Factory, FIF Earnings Bridge*, with the version or commit, source IDs and UTC cutoff. This citation is optional.
+- Compare multiple evidence cutoffs in a single command.
+- Identify individual input changes between revisions.
+- Explore multi-product calculations where sufficient information is available.
+
+These are proposed extensions.
+
+## License
+
+This standalone repository is released under the [MIT License](LICENSE).
+
+Copyright © 2026 Alexander Minnick.
+
+The license applies to the materials released in this repository. Other FIF software, research, data and proprietary assets remain outside this release.
